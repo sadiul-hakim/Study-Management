@@ -94,6 +94,12 @@ JAZZMIN_SETTINGS = {
             "permissions": ["auth.view_user"],
             "icon": "fas fa-home",
         },
+        {
+            "name": "Notes",
+            "url": "admin:general_notes_changeList",
+            "permissions": ["auth.view_user"],
+            "icon": "fa-solid fa-sticky-note",
+        },
     ],
     "icons": {
         "auth.user": "fas fa-user-shield",
