@@ -203,10 +203,9 @@
               {% for progress in other_study_progress %}
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                   <div>
-                    <p class="lead text-primary m-0">{{ progress.topic_name }}</p>
-                    <span class="text-muted">{{ progress.book.title }}</span>
+                    <p class="lead text-primary m-0">{{ progress.book.title }} ({{progress.book.genre.name}})</p>
                     {% if progress.chapter %}
-                      <span class="text-muted">- {{ progress.chapter.title }}</span>
+                      <span class="text-muted">{{ progress.chapter.title }}</span>
                     {% endif %}
                   </div>
                   <p class="text-info">{{ progress.get_status_display }}</p>

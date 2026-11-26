@@ -24,16 +24,17 @@ class BookAdmin(admin.ModelAdmin):
 
 @admin.register(OtherStudyProgress)
 class OtherStudyProgressAdmin(admin.ModelAdmin):
-    list_display = ("topic_name", "book", "chapter", "status", "note")
+    list_display = ("book", "book__genre", "chapter", "status", "note")
     list_filter = (
         "status",
         "book",
+        "book__genre",
     )
     list_select_related = (
         "book",
         "chapter",
     )
-    search_fields = ("topic_name",)
+    search_fields = ("book__title",)
     list_per_page = 25
     actions = ["copy_entry"]
 
@@ -69,7 +70,10 @@ class StudyNoteAdmin(admin.ModelAdmin):
         "book",
         "note",
     )
-    list_filter = ("book",)
+    list_filter = (
+        "book",
+        "chapter",
+    )
     list_per_page = 25
 
 

@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django_ckeditor_5.fields import CKEditor5Field
 
 
 # Create your models here.
@@ -70,25 +71,11 @@ class OtherStudyProgress(models.Model):
         (COMPLETED, _("Completed")),
     ]
 
-    topic_name = models.CharField(
-        _("Topic name"), max_length=200, null=False, blank=False
-    )
-    note = models.TextField(
-        _("Note"),
-        null=True,
-        blank=True,
-    )
-    status = models.IntegerField(
-        _("Status"), choices=PRIORITY_CHOICES, default=NOT_STARTED
-    )
-
     book = models.ForeignKey(
         Book,
         on_delete=models.CASCADE,
-        related_name="books",
-        null=True,
-        blank=True,
         verbose_name=_("Book"),
+        related_name="progress",
     )
 
     chapter = models.ForeignKey(
@@ -99,18 +86,37 @@ class OtherStudyProgress(models.Model):
         verbose_name=_("Chapter"),
     )
 
+    note = models.TextField(
+        _("Note"),
+        null=True,
+        blank=True,
+    )
+    status = models.IntegerField(
+        _("Status"), choices=PRIORITY_CHOICES, default=NOT_STARTED
+    )
+
     class Meta:
         verbose_name = _("Other Study Progress")
         verbose_name_plural = _("Other Study Progress")
 
     def __str__(self):
-        return f"{self.topic_name}"
+        return f"{self.book.title}"
 
 
 class StudyNote(models.Model):
-    book = models.ForeignKey(Book, on_delete=models.CASCADE, verbose_name=_("Book"))
-    page = models.IntegerField(_("Page"), default=0)
-    note = models.TextField(_("Note"), max_length=500)
+    book = models.ForeignKey(
+        Book, on_delete=models.CASCADE, verbose_name=_("Book"), related_name="notes"
+    )
+    chapter = models.ForeignKey(
+        Chapter,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        verbose_name=_("Chapter"),
+        related_name="notes",
+    )
+    page = models.IntegerField(_("Page"), default=0, null=True, blank=True)
+    note = CKEditor5Field(_("Note"), config_name="default")
 
     class Meta:
         verbose_name = _("Study Note")
@@ -123,8 +129,13 @@ class StudyNote(models.Model):
 class Lend(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, verbose_name=_("Book"))
     receiver = models.CharField(_("Receiver"), max_length=100)
-    date = models.DateField(_("Date"), auto_now=True)
-    return_date = models.DateField(_("Return date"), auto_now=True)
+    date = models.DateField(_("Date"))
+    return_date = models.DateField(_("Return date"))
+    note = models.TextField(
+        _("Note"),
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         verbose_name = _("Lend")
