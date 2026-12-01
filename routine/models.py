@@ -49,4 +49,17 @@ class Routine(models.Model):
     )
 
     def __str__(self):
-        return self.topic
+        return f"{self.topic} / {self.type.name}"
+
+
+class Revise(models.Model):
+    routine = models.ForeignKey(Routine, on_delete=models.CASCADE)
+    topic = models.CharField(max_length=100)
+    page = models.IntegerField(default=0, null=True, blank=True)
+    date = models.DateField()
+    completed = models.BooleanField(default=False)
+    remark = models.TextField(null=True, blank=True)
+    order = models.IntegerField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.routine} / {self.topic}"

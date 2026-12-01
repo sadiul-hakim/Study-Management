@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Routine, RoutineType
+from .models import Revise, Routine, RoutineType
 
 
 # Register your models here.
@@ -38,4 +38,29 @@ class RoutineAdmin(admin.ModelAdmin):
         "type__name",
         "steps",
     )
+    list_editable = (
+        "status",
+        "priority",
+    )
+    list_per_page = 25
+
+
+@admin.register(Revise)
+class ReviseAdmin(admin.ModelAdmin):
+    list_display = (
+        "routine",
+        "topic",
+        "page",
+        "date",
+        "order",
+        "completed",
+        "remark",
+    )
+    list_filter = (
+        "routine__topic",
+        "completed",
+        "date",
+    )
+    list_editable = ("completed",)
+    search_fields = ("topic",)
     list_per_page = 25

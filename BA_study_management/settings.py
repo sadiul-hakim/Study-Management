@@ -117,6 +117,12 @@ JAZZMIN_SETTINGS = {
             "permissions": ["auth.view_user"],
             "icon": "fa-solid fa-folder-closed",
         },
+        {
+            "name": "Routine",
+            "url": "admin:routine_routine_changeList",
+            "permissions": ["auth.view_user"],
+            "icon": "fa-solid fa-folder-closed",
+        },
     ],
     "icons": {
         "auth.user": "fas fa-user-shield",
@@ -157,6 +163,7 @@ JAZZMIN_SETTINGS = {
         "other_reading.lend": "fa-solid fa-hand-holding-heart",
         "routine.routineType": "fa-solid fa-list-check",
         "routine.routine": "fa-solid fa-calendar-check",
+        "routine.revise": "fa-solid fa-arrows-rotate",
     },
     "changeform_format": "horizontal_tabs",
 }

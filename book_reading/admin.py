@@ -36,6 +36,7 @@ class CourseAdmin(admin.ModelAdmin):
         "description",
     )
     search_fields = ("name",)
+    list_editable = ("current",)
     list_per_page = 25
 
 
