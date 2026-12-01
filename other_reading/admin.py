@@ -2,7 +2,7 @@ from django.contrib import admin, messages
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
-from .models import Book, Chapter, Genre, Lend, OtherStudyProgress, StudyNote
+from .models import Book, Chapter, Genre, Lend, StudyNote
 
 # Register your models here.
 
@@ -20,39 +20,6 @@ class BookAdmin(admin.ModelAdmin):
     list_per_page = 25
 
     inlines = [ChapterInline]
-
-
-@admin.register(OtherStudyProgress)
-class OtherStudyProgressAdmin(admin.ModelAdmin):
-    list_display = ("book", "book__genre", "chapter", "status", "note")
-    list_filter = (
-        "status",
-        "book",
-        "book__genre",
-    )
-    list_select_related = (
-        "book",
-        "chapter",
-    )
-    search_fields = ("book__title",)
-    list_per_page = 25
-    actions = ["copy_entry"]
-
-    @admin.action(description=_("Copy"))
-    def copy_entry(self, request, queryset):
-        count = 0
-        with transaction.atomic():
-            for obj in queryset:
-                obj.pk = None
-                obj.save()
-                count += 1
-
-        self.message_user(
-            request,
-            _("Successfully duplicated %(count)d Other Study Progress record(s).")
-            % {"count": count},
-            messages.SUCCESS,
-        )
 
 
 @admin.register(Genre)

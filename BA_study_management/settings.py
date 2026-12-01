@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "literature",
     "document",
     "guide",
+    "routine",
 ]
 
 PWA_APP_NAME = "StudyManagement Admin"
@@ -85,6 +86,7 @@ JAZZMIN_SETTINGS = {
     "order_with_respect_to": [
         "book_reading",
         "other_reading",
+        "routine",
         "writing_plan",
         "exam_management",
         "document",
@@ -156,6 +158,8 @@ JAZZMIN_SETTINGS = {
         "other_reading.genre": "fa-solid fa-layer-group",
         "other_reading.studynote": "fa-solid fa-note-sticky",
         "other_reading.lend": "fa-solid fa-hand-holding-heart",
+        "routine.routineType": "fa-solid fa-list-check",
+        "routine.routine": "fa-solid fa-calendar-check",
     },
     "changeform_format": "horizontal_tabs",
 }
@@ -268,7 +272,7 @@ TEMPLATES = [
                 "book_reading.context_processors.admin_revise",
                 "exam_management.context_processors.admin_exam",
                 "exam_management.context_processors.admin_improve_exam",
-                "other_reading.context_processors.admin_other_study_progress",
+                "routine.context_processors.admin_routine",
                 "django.template.context_processors.i18n",
             ],
         },

@@ -58,51 +58,6 @@ class Chapter(models.Model):
         return f"{self.book.title} - {self.title}"
 
 
-class OtherStudyProgress(models.Model):
-    NOT_STARTED = 1
-    IN_PROGRESS = 2
-    POSTPONED = 3
-    COMPLETED = 4
-
-    PRIORITY_CHOICES = [
-        (NOT_STARTED, _("Not Started")),
-        (IN_PROGRESS, _("In Progress")),
-        (POSTPONED, _("Postponed")),
-        (COMPLETED, _("Completed")),
-    ]
-
-    book = models.ForeignKey(
-        Book,
-        on_delete=models.CASCADE,
-        verbose_name=_("Book"),
-        related_name="progress",
-    )
-
-    chapter = models.ForeignKey(
-        Chapter,
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True,
-        verbose_name=_("Chapter"),
-    )
-
-    note = models.TextField(
-        _("Note"),
-        null=True,
-        blank=True,
-    )
-    status = models.IntegerField(
-        _("Status"), choices=PRIORITY_CHOICES, default=NOT_STARTED
-    )
-
-    class Meta:
-        verbose_name = _("Other Study Progress")
-        verbose_name_plural = _("Other Study Progress")
-
-    def __str__(self):
-        return f"{self.book.title}"
-
-
 class StudyNote(models.Model):
     book = models.ForeignKey(
         Book, on_delete=models.CASCADE, verbose_name=_("Book"), related_name="notes"
