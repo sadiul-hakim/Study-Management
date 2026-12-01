@@ -6,18 +6,8 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from import_export.admin import ImportExportModelAdmin
 
-from writing_plan.models import WritingPlan
-
-from .models import (
-    Book,
-    Chapter,
-    Course,
-    ReadingPlan,
-    ReadingProgress,
-    Revise,
-    StudyNote,
-)
-from .resources import ReadingPlanResource, ReadingProgressResource, ReviseResource
+from .models import Book, Chapter, Course, ReadingPlan, Revise, StudyNote, WritingPlan
+from .resources import ReadingPlanResource, ReviseResource, WritingPlanResource
 
 # Models
 
@@ -38,102 +28,14 @@ class BookAdmin(admin.ModelAdmin):
     inlines = [ChapterInline]
 
 
-@admin.register(ReadingProgress)
-class ReadingProgressAdmin(ImportExportModelAdmin, admin.ModelAdmin):
-    resource_class = ReadingProgressResource
-    list_display = (
-        "book",
-        "chapter",
-        "model",
-        "current_page",
-        "reading_model",
-        "status",
-        "finish_around",
-    )
-    list_select_related = ("book", "chapter")
-    list_filter = ("book", "status")
-    list_per_page = 25
-    actions = ["move_to_revise", "move_to_writing_plan", "copy_entry"]
-
-    @admin.action(description=_("Move to Revise"))
-    def move_to_revise(self, request, queryset):
-        target_date = timezone.localdate() + timedelta(days=5)
-        count = 0
-        with transaction.atomic():
-            for progress in queryset:
-                Revise.objects.create(
-                    book=progress.book,
-                    chapter=progress.chapter,
-                    priority=progress.book.priority if progress.book else Revise.MEDIUM,
-                    possible_date=target_date,
-                    order=0,
-                    note="",
-                )
-                count += 1
-            queryset.delete()
-
-        self.message_user(
-            request,
-            _(
-                "Successfully moved %(count)d Reading Progress record(s) to Revise (Scheduled for %(date)s)."
-            )
-            % {
-                "count": count,
-                "date": target_date,
-            },
-            messages.SUCCESS,
-        )
-
-    @admin.action(description=_("Move to Writing Plan"))
-    def move_to_writing_plan(self, request, queryset):
-        target_date = timezone.localdate() + timedelta(days=5)
-        count = 0
-        with transaction.atomic():
-            for progress in queryset:
-                WritingPlan.objects.create(
-                    book=progress.book,
-                    chapter=progress.chapter,
-                    priority=progress.book.priority
-                    if progress.book
-                    else WritingPlan.MEDIUM,
-                    possible_date=target_date,
-                    note="",
-                )
-                count += 1
-            queryset.delete()
-
-        self.message_user(
-            request,
-            _(
-                "Successfully moved %(count)d Reading Progress record(s) to Writing Plan (Scheduled for %(date)s)."
-            )
-            % {
-                "count": count,
-                "date": target_date,
-            },
-            messages.SUCCESS,
-        )
-
-    @admin.action(description=_("Copy"))
-    def copy_entry(self, request, queryset):
-        count = 0
-        with transaction.atomic():
-            for obj in queryset:
-                obj.pk = None
-                obj.save()
-                count += 1
-
-        self.message_user(
-            request,
-            _("Successfully duplicated %(count)d Reading Progress record(s).")
-            % {"count": count},
-            messages.SUCCESS,
-        )
-
-
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ("name",)
+    list_display = (
+        "name",
+        "current",
+        "description",
+    )
+    search_fields = ("name",)
     list_per_page = 25
 
 
@@ -301,3 +203,33 @@ class StudyNoteAdmin(admin.ModelAdmin):
     )
     list_filter = ("book",)
     list_per_page = 25
+
+
+@admin.register(WritingPlan)
+class WritingPlanAdmin(ImportExportModelAdmin, admin.ModelAdmin):
+    resource_class = WritingPlanResource
+    list_display = ("book", "chapter", "possible_date", "priority", "note")
+    list_select_related = ("book", "chapter")
+    list_filter = (
+        "book",
+        "priority",
+        ("possible_date", admin.DateFieldListFilter),
+    )
+    search_fields = ("book__title", "note")
+    list_per_page = 25
+    actions = ["copy_entry"]
+
+    @admin.action(description=_("Copy"))
+    def copy_entry(self, request, queryset):
+        count = 0
+        with transaction.atomic():
+            for obj in queryset:
+                obj.pk = None
+                obj.save()
+                count += 1
+
+        self.message_user(
+            request,
+            _("Successfully duplicated %(count)d Writing Plan(s).") % {"count": count},
+            messages.SUCCESS,
+        )

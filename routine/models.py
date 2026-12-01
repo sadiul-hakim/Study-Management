@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 # Create your models here.
 class RoutineType(models.Model):
     name = models.CharField(max_length=100)
+    description = models.TextField(null=True, blank=True)
 
     def __str__(self):
         return self.name
@@ -38,6 +39,7 @@ class Routine(models.Model):
     start_date = models.DateField()
     possible_end_date = models.DateField()
     steps = models.CharField(max_length=100)
+    current_stage = models.CharField(max_length=100, null=True, blank=True)
     remark = models.TextField(null=True, blank=True)
     priority = models.IntegerField(
         _("Priority"), choices=PRIORITY_CHOICES, default=MEDIUM
@@ -45,3 +47,6 @@ class Routine(models.Model):
     status = models.IntegerField(
         _("Status"), choices=PROGRESS_CHOICES, default=NOT_STARTED
     )
+
+    def __str__(self):
+        return self.topic

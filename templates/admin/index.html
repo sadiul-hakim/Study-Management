@@ -137,26 +137,6 @@
       </div>
     </div>
   {% endif %}
-  {% if reading_progress %}
-    <div class="col-12 col-md-6 mb-2">
-      <div class="card p-3 h-100">
-        <h5 class="card-title">Academic Reading Progress...</h5>
-        <div class="card-body">
-          <ul class="list-group">
-            {% for progress in reading_progress %}
-              <li class="list-group-item d-flex justify-content-between align-items-center">
-                <div>
-                  <p class="lead text-primary m-0">{{ progress.book }}</p>
-                  <span class="text-muted">{{ progress.chapter }}</span>
-                </div>
-                <p class="text-info">{{ progress.get_status_display }}</p>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-    </div>
-  {% endif %}
   {% if routine %}
     <div class="col-12 col-md-6 mb-2">
       <div class="card p-3 h-100">

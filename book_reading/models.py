@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 class Course(models.Model):
     name = models.CharField(_("Name"), max_length=200)
+    current = models.BooleanField(default=False)
     description = models.TextField(_("Description"), blank=True)
 
     class Meta:
@@ -62,45 +63,6 @@ class Chapter(models.Model):
 
     def __str__(self):
         return f"{self.book.title} - {self.title}"
-
-
-class ReadingProgress(models.Model):
-    NOT_STARTED = 1
-    IN_PROGRESS = 2
-    POSTPONED = 3
-    COMPLETED = 4
-
-    PRIORITY_CHOICES = [
-        (NOT_STARTED, _("Not Started")),
-        (IN_PROGRESS, _("In Progress")),
-        (POSTPONED, _("Postponed")),
-        (COMPLETED, _("Completed")),
-    ]
-
-    chapter = models.ForeignKey(
-        Chapter,
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True,
-        verbose_name=_("Chapter"),
-    )
-    book = models.ForeignKey(Book, on_delete=models.CASCADE, verbose_name=_("Book"))
-    current_page = models.IntegerField(_("Current page"), default=0)
-    model = models.CharField(_("Model"), max_length=100, default=0)
-    status = models.IntegerField(
-        _("Status"), choices=PRIORITY_CHOICES, default=NOT_STARTED
-    )
-    reading_model = models.BooleanField(_("Reading model"), default=False)
-
-    updated_at = models.DateTimeField(_("Updated at"), auto_now=True)
-    finish_around = models.DateField(_("Finish around"), null=True, blank=True)
-
-    class Meta:
-        verbose_name = _("Reading Progress")
-        verbose_name_plural = _("Reading Progress")
-
-    def __str__(self):
-        return f"{self.chapter} - page {self.current_page}"
 
 
 class ReadingPlan(models.Model):
@@ -185,3 +147,36 @@ class StudyNote(models.Model):
 
     def __str__(self):
         return f"{self.book} - Page {self.page}"
+
+
+class WritingPlan(models.Model):
+    LOW = 1
+    MEDIUM = 2
+    HIGH = 3
+
+    PRIORITY_CHOICES = [
+        (LOW, _("Low")),
+        (MEDIUM, _("Medium")),
+        (HIGH, _("High")),
+    ]
+
+    priority = models.IntegerField(
+        _("Priority"), choices=PRIORITY_CHOICES, default=MEDIUM
+    )
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, verbose_name=_("Book"))
+    chapter = models.ForeignKey(
+        Chapter,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        verbose_name=_("Chapter"),
+    )
+    note = models.TextField(_("Note"), blank=True, max_length=1000)
+    possible_date = models.DateField(_("Possible date"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("Writing Plan")
+        verbose_name_plural = _("Writing Plans")
+
+    def __str__(self):
+        return f"{self.book} - {self.chapter}"

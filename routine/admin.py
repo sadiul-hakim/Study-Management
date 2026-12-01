@@ -6,7 +6,10 @@ from .models import Routine, RoutineType
 # Register your models here.
 @admin.register(RoutineType)
 class RoutineTypeAdmin(admin.ModelAdmin):
-    list_display = ("name",)
+    list_display = (
+        "name",
+        "description",
+    )
     search_fields = ("name",)
     list_per_page = 25
 
@@ -21,6 +24,7 @@ class RoutineAdmin(admin.ModelAdmin):
         "possible_end_date",
         "priority",
         "status",
+        "current_stage",
         "remark",
     )
     list_select_related = ("type",)
