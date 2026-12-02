@@ -1,13 +1,11 @@
+from django.conf import settings
+from django.http import HttpResponseForbidden, JsonResponse
+from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET
-from django.http import JsonResponse, HttpResponseForbidden
-from django.conf import settings
-from django.shortcuts import render
-
-from general.tasks import send_daily_reminders_task, send_daily_words_task
-
 
 from general.models import Notes
+from general.tasks import send_daily_reminders_task, send_daily_words_task
 
 
 def home(request):

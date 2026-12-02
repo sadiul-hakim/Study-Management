@@ -111,7 +111,7 @@
           <ul class="list-group">
             {% for exam in exam_list %}
               <li class="list-group-item">
-                <span class="lead text-primary">{{ exam.course }}</span> - <span class="text-muted">{{ exam.name }}</span><br />
+                <a class="lead text-primary" href="{% url 'admin:exam_management_exam_change' exam.id %}">{{ exam.course }}</a> - <span class="text-muted">{{ exam.name }}</span><br />
                 <span class="text-muted">{{ exam.exam_date }}</span>
               </li>
             {% endfor %}
@@ -128,7 +128,7 @@
           <ul class="list-group">
             {% for improve_exam in improve_exam_list %}
               <li class="list-group-item">
-                <p class="lead text-primary m-0">{{ improve_exam.course }}</p>
+                <a class="lead text-primary m-0" href="{% url 'admin:exam_management_improve_change' improve_exam.id %}">{{ improve_exam.course }}</a>
                 <span class="text-muted">{{ improve_exam.book }}</span>
               </li>
             {% endfor %}
@@ -146,7 +146,7 @@
             {% for r in routine %}
               <li class="list-group-item d-flex justify-content-between align-items-center">
                 <div>
-                  <span class="lead text-primary">{{ r.topic }}</span> <small class="text-primary">{{ r.steps }}</small> / <span class="text-muted">{{ r.type.name }}</span><br />
+                  <a class="lead text-primary" href="{% url 'admin:routine_routine_change' r.id %}">{{ r.topic }}</a> <small class="text-primary">{{ r.steps }}</small> / <span class="text-muted">{{ r.type.name }}</span><br />
                   <span class="text-muted">{{ r.start_date }}</span> to <span class="text-muted">{{ r.possible_end_date }}</span>
                 </div>
                 <p class="text-info">{{ r.get_status_display }}</p>
@@ -165,7 +165,7 @@
           <ul class="list-group">
             {% for plan in reading_plan %}
               <li class="list-group-item">
-                <span class="lead text-primary">{{ plan.book }}</span> - <span class="text-muted">{{ plan.chapter.title }}</span><br />
+                <a class="lead text-primary" href="{% url 'admin:book_reading_readingplan_change' plan.id %}">{{ plan.book }}</a> - <span class="text-muted">{{ plan.chapter.title }}</span><br />
                 <span class="text-muted">{{ plan.start_around }}</span>
               </li>
             {% endfor %}
@@ -177,13 +177,32 @@
   {% if revise %}
     <div class="col-12 col-md-6 mb-2">
       <div class="card p-3 h-100">
-        <h5 class="card-title">Revise Next...</h5>
+        <h5 class="card-title">Revise Academic...</h5>
         <div class="card-body">
           <ul class="list-group">
             {% for rev in revise %}
               <li class="list-group-item">
-                <span class="lead text-primary">{{ rev.book }}</span> - <span class="text-muted">{{ rev.chapter.title }}</span> <br />
+                <a class="lead text-primary" href="{% url 'admin:book_reading_revise_change' rev.id %}">{{ rev.book }}</a> - <span class="text-muted">{{ rev.chapter.title }}</span> <br />
                 <span class="text-muted">{{ rev.possible_date }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+  {% if other_revise %}
+    <div class="col-12 col-md-6 mb-2">
+      <div class="card p-3 h-100">
+        <h5 class="card-title">Revise Other Study...</h5>
+        <div class="card-body">
+          <ul class="list-group">
+            {% for rev in other_revise %}
+              <li class="list-group-item">
+                <a class="lead text-primary" href="{% url 'admin:routine_revise_change' rev.id %}">{{ rev.topic }} {% if rev.page %}
+                    ({{rev.page}} page)
+                {% endif %} </a> - <span class="text-muted">{{ rev.routine.topic }} / {{ rev.routine.type.name }}</span> <br />
+                <span class="text-muted">{{ rev.date }}</span>
               </li>
             {% endfor %}
           </ul>

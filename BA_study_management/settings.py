@@ -93,6 +93,7 @@ JAZZMIN_SETTINGS = {
         "literature",
         "guide",
     ],
+    "custom_css": "css/jazzmin-custom.css",
     "site_icon": "images/fav.png",
     "site_logo": "images/logo.png",
     "login_logo": "images/login_logo.png",
@@ -166,6 +167,10 @@ JAZZMIN_SETTINGS = {
         "routine.revise": "fa-solid fa-arrows-rotate",
     },
     "changeform_format": "horizontal_tabs",
+    "show_ui_builder": False,
+    "related_modal_active": True,
+    "copyright": "Sadi ul Hakim",
+    "search_model": ["book_reading.Book", "routine.Revise"],
 }
 
 JAZZMIN_UI_TWEAKS = {
@@ -276,6 +281,7 @@ TEMPLATES = [
                 "exam_management.context_processors.admin_exam",
                 "exam_management.context_processors.admin_improve_exam",
                 "routine.context_processors.admin_routine",
+                "routine.context_processors.admin_revise",
                 "django.template.context_processors.i18n",
             ],
         },
